@@ -17,7 +17,8 @@ sleeve floored to the 0.00001 BTC lot.
 Live bars are dated from the current minute onwards, so a healthy ``/readyz`` cannot fail on
 closed-bar age; that threshold is covered by ``tests/unit/test_dashboard/test_health_routes.py``
 and here by the monitor clock. The feed's own staleness is real: the replay stalls once its
-released frames run out, and the feed watchdog flags ``ws_silence`` after 60 s on the wall clock.
+released frames run out, and the feed watchdog flags ``ws_silence`` on the wall clock.
+``romulus_env`` shortens its 300 s limit to 60 s, below the 120 s message-age limit.
 """
 
 from __future__ import annotations
@@ -48,6 +49,7 @@ from hydra.core.types import Timeframe
 from hydra.dashboard import api, lifespan
 from hydra.dashboard.health import HealthMonitor
 from hydra.data.bars import last_closed_open
+from hydra.data.ingestion import ExchangeFeedManager
 from hydra.data.storage import MarketDataRepository
 from hydra.execution.session_manager import SessionManager
 from tests.e2e.replay_exchange import ReplayMarket
@@ -289,6 +291,7 @@ def romulus_env(fresh_database: str, redis_url: str, monkeypatch: pytest.MonkeyP
     monkeypatch.setenv("HYDRA_CREDENTIAL_KEY", Fernet.generate_key().decode())
     monkeypatch.setenv("HYDRA_API_TOKEN", secrets.token_urlsafe(32))
     monkeypatch.setenv("HYDRA_API__AUTH_MODE", "token")
+    monkeypatch.setitem(ExchangeFeedManager.__init__.__kwdefaults__, "ws_silence_s", 60.0)
     return fresh_database
 
 

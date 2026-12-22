@@ -169,6 +169,7 @@ class Harness:
             "publish_replay": True,
         }
         options.update(kwargs)
+        options = {k: v for k, v in options.items() if v is not None}
         self.feed = ExchangeFeedManager(
             event_bus=self.bus,
             exchange_factories={exchange: self._new_ws},
@@ -397,6 +398,25 @@ async def test_persist_failure_does_not_block_dispatch() -> None:
 # ---------------------------------------------------------------------------
 # Reconnect, watchdog and gap fill
 # ---------------------------------------------------------------------------
+
+
+async def test_default_silence_tolerates_a_pair_without_trades() -> None:
+    clock = Clock(DAY + H + 10 * M)
+    h = Harness(clock, ws_silence_s=None)
+    await h.start()
+    h.kline(DAY + H, 101.0)
+    await until(lambda: _gauge("hydra_feed_last_message_timestamp_seconds") == clock.t)
+    last_message = clock.t
+
+    clock.t = last_message + 299
+    await asyncio.sleep(0.1)
+    assert len(h.ws) == 1
+    assert h.recorder.statuses == []
+
+    clock.t = last_message + 301
+    await until(lambda: len(h.ws) == 2)
+    assert [s.reason for s in h.recorder.statuses] == ["ws_silence"]
+    await h.stop()
 
 
 @pytest.mark.parametrize("close_wakes_watch", [True, False])
