@@ -314,7 +314,7 @@ class ExchangeFeedManager:
         history_window: int = 1000,
         publish_replay: bool = False,
         stale_after_bars: int = 2,
-        ws_silence_s: float = 60.0,
+        ws_silence_s: float = 300.0,  # thin pairs go minutes without a trade
         watchdog_interval_s: float = 5.0,
         mtf_barrier_s: float = 5.0,
         queue_maxsize: int = 1024,
