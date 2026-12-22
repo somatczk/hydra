@@ -90,11 +90,10 @@ class ParamDef:
                 raise ValueError(
                     f"ParamDef '{self.name}': 'low' ({self.low}) must be <= 'high' ({self.high})"
                 )
-        elif self.type == "categorical":
-            if not self.choices:
-                raise ValueError(
-                    f"ParamDef '{self.name}': 'choices' must be non-empty for categorical type"
-                )
+        elif self.type == "categorical" and not self.choices:
+            raise ValueError(
+                f"ParamDef '{self.name}': 'choices' must be non-empty for categorical type"
+            )
 
 
 @dataclass(slots=True)
