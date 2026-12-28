@@ -162,7 +162,7 @@ class TestTradingSetters:
         assert _value("hydra_trades_total", labels) == 2.0
         pnl = {"symbol": "BTCUSDT", "strategy_id": "s1"}
         assert _value("hydra_trade_pnl_count", pnl) == 1.0
-        assert _value("hydra_trade_pnl_sum", pnl) is None
+        assert _value("hydra_trade_pnl_sum", pnl) == -15.0
         assert _value("hydra_trade_pnl_bucket", {**pnl, "le": "-10.0"}) == 1.0
         assert _value("hydra_trade_pnl_bucket", {**pnl, "le": "-20.0"}) == 0.0
 

@@ -213,10 +213,7 @@ class MetricSpec:
         if self.kind == "counter":
             return (self.name if self.name.endswith("_total") else f"{self.name}_total",)
         if self.kind == "histogram":
-            suffixes = (
-                ("_bucket", "_count") if self.buckets[0] < 0 else ("_bucket", "_count", "_sum")
-            )
-            return tuple(self.name + s for s in suffixes)
+            return tuple(self.name + s for s in ("_bucket", "_count", "_sum"))
         return (self.name,)
 
 
@@ -244,8 +241,7 @@ CONTRACT: tuple[MetricSpec, ...] = (
     MetricSpec(
         "hydra_trade_pnl",
         "histogram",
-        "Net PnL in USDT of each closing fill, fees included; opening fills are not observed "
-        "(no _sum series: the buckets are negative)",
+        "Net PnL in USDT of each closing fill, fees included; opening fills are not observed",
         "USDT",
         "OrderManager, net PnL of closing fills (PaperFill.net_pnl)",
         ("symbol", "strategy_id"),
