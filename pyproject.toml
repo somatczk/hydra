@@ -32,7 +32,7 @@ dependencies = [
     "ccxt[async]>=4.5.91,<5",
     # Dashboard backend
     "fastapi>=0.168.1,<1",
-    "uvicorn[standard]>=0.54.0,<1",
+    "uvicorn[standard]>=0.58.0,<1",
     "websockets>=17.4,<18",
     # MCP server
     "mcp>=2.3,<3",
