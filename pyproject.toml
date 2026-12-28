@@ -14,7 +14,7 @@ dependencies = [
     "pyyaml>=6.0.5,<7",
     "structlog>=26.1.0,<27",
     "msgpack>=1.2.4,<2",
-    "redis[hiredis]>=8.1.0,<9",
+    "redis[hiredis]>=8.2.1,<9",
     # Data
     "ccxt>=4.5.98,<5",
     "asyncpg>=0.30,<1",
@@ -32,7 +32,7 @@ dependencies = [
     "ccxt[async]>=4.5.91,<5",
     # Dashboard backend
     "fastapi>=0.168.3,<1",
-    "uvicorn[standard]>=0.54.0,<1",
+    "uvicorn[standard]>=0.58.0,<1",
     "websockets>=17.4,<18",
     # MCP server
     "mcp>=2.3,<3",
