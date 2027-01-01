@@ -43,7 +43,7 @@ dependencies = [
     # Observability
     "prometheus-client>=0.27.0,<1",
     # Encryption
-    "cryptography>=50.0.0,<51",
+    "cryptography>=51.0.1,<52",
     # Security constraints for transitive deps
     "pyasn1>=0.6.5",
     "python-multipart>=0.0.37",
